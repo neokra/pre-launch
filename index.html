@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neokra | Pre-Release Access</title>
+  <meta name="description" content="Neokra pre-release portal with countdown, account status, and early access rewards.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <div class="site-shell">
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-two"></div>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Neokra home">
+        <span class="brand-mark"></span>
+        <span class="brand-text">NEOKRA</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="nav-link is-active" href="index.html">Home</a>
+        <a class="nav-link auth-only hidden" href="profile.html">Profile</a>
+        <a class="nav-link guest-only" href="auth.html">Login / Register</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy surface glass fade-up">
+          <p class="eyebrow">Pre-release portal</p>
+          <h1>Enter the signal before the world does.</h1>
+          <p class="hero-text">
+            A restrained, high-tech landing page for Neokra’s next phase. Track launch proximity,
+            monitor your account state, and step into live reward events.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" data-earn-coins href="auth.html">Earn Coins</a>
+            <a class="button button-secondary" href="#countdown">View Countdown</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel fade-up delay-1">
+          <div class="surface stat-card glow-border">
+            <p class="stat-label">Account balance</p>
+            <div class="coin-stack">
+              <span class="coin-icon" aria-hidden="true"></span>
+              <strong id="coinBalance">Loading...</strong>
+              <span class="coin-unit">coins</span>
+            </div>
+            <p class="muted" id="accountHint">Loading account status...</p>
+          </div>
+
+          <div class="surface timer-card glow-border" id="countdown">
+            <div class="timer-heading">
+              <p class="stat-label">Launch countdown</p>
+              <span class="pill">31 Dec 2029</span>
+            </div>
+            <div class="countdown-grid" aria-live="polite">
+              <div class="countdown-item">
+                <span id="days">0</span>
+                <small>Days</small>
+              </div>
+              <div class="countdown-item">
+                <span id="hours">0</span>
+                <small>Hours</small>
+              </div>
+              <div class="countdown-item">
+                <span id="minutes">0</span>
+                <small>Minutes</small>
+              </div>
+              <div class="countdown-item">
+                <span id="seconds">0</span>
+                <small>Seconds</small>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="feature-strip fade-up delay-2">
+        <article class="surface mini-card">
+          <p class="mini-label">Responsive</p>
+          <h2>Built for every screen</h2>
+          <p>Fluid layout, mobile-first spacing, and polished interactions across phones, tablets, and desktop.</p>
+        </article>
+        <article class="surface mini-card">
+          <p class="mini-label">Connected</p>
+          <h2>Realtime identity layer</h2>
+          <p>Firebase Authentication and Firestore keep account details, coins, and profile info in sync.</p>
+        </article>
+        <article class="surface mini-card">
+          <p class="mini-label">Minimal</p>
+          <h2>Premium visual tone</h2>
+          <p>Dark surfaces, subtle glows, restrained branding, and smooth motion shape the pre-release mood.</p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

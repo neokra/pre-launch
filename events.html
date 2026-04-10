@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neokra | Events</title>
+  <meta name="description" content="Neokra daily reward and events page.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="events">
+  <div class="site-shell">
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-two"></div>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Neokra home">
+        <span class="brand-mark"></span>
+        <span class="brand-text">NEOKRA</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link auth-only hidden" href="profile.html">Profile</a>
+        <a class="nav-link guest-only" href="auth.html">Login / Register</a>
+      </nav>
+    </header>
+
+    <main class="events-layout">
+      <section class="surface auth-copy fade-up">
+        <p class="eyebrow">Live rewards</p>
+        <h1>Claim your daily drop.</h1>
+        <p class="hero-text">
+          Your event hub is now active. Check your live balance, claim the daily reward, and return later for more challenges.
+        </p>
+      </section>
+
+      <section class="surface profile-editor glow-border fade-up delay-1">
+        <div class="section-heading">
+          <div>
+            <p class="stat-label">Reward terminal</p>
+            <h2>Daily reward</h2>
+          </div>
+          <div id="rewardSpinner" class="spinner hidden" aria-hidden="true"></div>
+        </div>
+
+        <div class="profile-grid">
+          <div class="info-block">
+            <span class="info-label">Current coins</span>
+            <strong><span id="eventCoins">Loading...</span> coins</strong>
+          </div>
+          <div class="info-block">
+            <span class="info-label">Reward status</span>
+            <strong id="rewardStatus">Checking reward availability...</strong>
+          </div>
+        </div>
+
+        <button id="claimRewardButton" class="button button-primary button-block" type="button">Claim Daily Reward</button>
+        <p id="rewardMessage" class="form-message" aria-live="polite"></p>
+        <a class="button button-secondary button-block" href="index.html">Return Home</a>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

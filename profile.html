@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neokra | Profile</title>
+  <meta name="description" content="Manage your Neokra profile and view your coin balance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="profile">
+  <div class="site-shell">
+    <div class="bg-orb orb-two"></div>
+    <div class="bg-orb orb-three"></div>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Neokra home">
+        <span class="brand-mark"></span>
+        <span class="brand-text">NEOKRA</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link auth-only is-active hidden" href="profile.html">Profile</a>
+        <a class="nav-link guest-only" href="auth.html">Login / Register</a>
+      </nav>
+    </header>
+
+    <main class="profile-layout">
+      <section class="surface profile-summary fade-up">
+        <p class="eyebrow">Pilot profile</p>
+        <h1>Your access credentials.</h1>
+        <div class="profile-grid">
+          <div class="info-block">
+            <span class="info-label">Email</span>
+            <strong id="profileEmail">Loading...</strong>
+          </div>
+          <div class="info-block">
+            <span class="info-label">Coin balance</span>
+            <strong><span id="profileCoins">Loading...</span> coins</strong>
+          </div>
+        </div>
+        <a class="button button-primary" data-earn-coins href="events.html">Earn Coins</a>
+      </section>
+
+      <section class="surface profile-editor glow-border fade-up delay-1">
+        <div class="section-heading">
+          <div>
+            <p class="stat-label">Edit profile</p>
+            <h2>Username sync</h2>
+          </div>
+          <div id="profileSpinner" class="spinner hidden" aria-hidden="true"></div>
+        </div>
+
+        <form id="profileForm" class="auth-form">
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" placeholder="Choose a display name" maxlength="24">
+          </div>
+          <p id="profileMessage" class="form-message" aria-live="polite"></p>
+          <button class="button button-secondary button-block" type="submit">Save Profile</button>
+        </form>
+
+        <button id="logoutButton" class="button button-ghost button-block" type="button">Logout</button>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

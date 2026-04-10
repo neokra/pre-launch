@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neokra | Access Portal</title>
+  <meta name="description" content="Login or register for Neokra early access.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="auth">
+  <div class="site-shell auth-shell">
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-three"></div>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Neokra home">
+        <span class="brand-mark"></span>
+        <span class="brand-text">NEOKRA</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link auth-only hidden" href="profile.html">Profile</a>
+        <a class="nav-link guest-only is-active" href="auth.html">Login / Register</a>
+      </nav>
+    </header>
+
+    <main class="auth-layout">
+      <section class="surface auth-copy fade-up">
+        <p class="eyebrow">Identity gateway</p>
+        <h1>Secure your place before launch.</h1>
+        <p class="hero-text">
+          Sign in to continue earning coins, or create your account to begin tracking your Neokra profile.
+        </p>
+      </section>
+
+      <section class="surface auth-card glow-border fade-up delay-1">
+        <div class="tab-switcher" role="tablist" aria-label="Authentication mode">
+          <button class="tab-button is-active" id="loginTab" data-mode="login" type="button" role="tab" aria-selected="true">Login</button>
+          <button class="tab-button" id="registerTab" data-mode="register" type="button" role="tab" aria-selected="false">Register</button>
+        </div>
+
+        <form id="authForm" class="auth-form">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="pilot@domain.com" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="Minimum 6 characters" required autocomplete="current-password">
+          </div>
+
+          <div class="status-row">
+            <p id="authMessage" class="form-message" aria-live="polite"></p>
+            <div id="authSpinner" class="spinner hidden" aria-hidden="true"></div>
+          </div>
+
+          <button id="authSubmit" class="button button-primary button-block" type="submit">Login</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
