@@ -59,9 +59,39 @@
         <p id="rewardMessage" class="form-message" aria-live="polite"></p>
         <a class="button button-secondary button-block" href="index.html">Return Home</a>
       </section>
+
+       <!-- DAILY REWARD -->
+      <section class="surface profile-editor">
+        <h2>Daily Reward</h2>
+
+        <p>Coins: <strong id="eventCoins">Loading...</strong></p>
+        <p id="rewardStatus">Checking...</p>
+
+        <button id="claimRewardButton" class="button button-primary">
+          Claim Reward
+        </button>
+
+        <p id="rewardMessage"></p>
+      </section>
+
+      <!-- REFERRAL SYSTEM -->
+      <section class="surface profile-editor">
+        <h2>Refer & Earn</h2>
+
+        <input id="referralLinkInput" type="text" readonly value="Loading..." />
+
+        <button id="copyReferralButton" class="button button-primary">
+          Copy Link
+        </button>
+
+        <p id="referralMessage"></p>
+      </section>
+
+      
     </main>
   </div>
 
   <script type="module" src="app.js"></script>
+  <script type="module" src="events.js"></script>
 </body>
 </html>
