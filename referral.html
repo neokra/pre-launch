@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neokra | Referral Dashboard</title>
+  <meta name="description" content="Track Neokra referrals, earnings, and leaderboard performance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="referral">
+  <div class="site-shell">
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-three"></div>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Neokra home">
+        <span class="brand-mark"></span>
+        <span class="brand-text">NEOKRA</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link auth-only hidden" href="profile.html">Profile</a>
+        <a class="nav-link auth-only is-active hidden" href="referral.html">Referrals</a>
+        <a class="nav-link guest-only" href="auth.html">Login / Register</a>
+      </nav>
+    </header>
+
+    <main class="events-layout">
+      <section class="surface auth-copy fade-up">
+        <p class="eyebrow">Referral command</p>
+        <h1>Grow your network, track the rewards.</h1>
+        <p class="hero-text">
+          Share your referral link, monitor who joined through it, and compare your performance on the leaderboard.
+        </p>
+      </section>
+
+      <section class="surface profile-editor glow-border fade-up delay-1">
+        <div class="section-heading">
+          <div>
+            <p class="stat-label">User referral info</p>
+            <h2>Your referral stats</h2>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="referralLinkInput">Referral link</label>
+          <input id="referralLinkInput" type="text" readonly value="Loading...">
+        </div>
+
+        <div class="hero-actions">
+          <button id="copyReferralButton" class="button button-primary" type="button">Copy Link</button>
+          <button id="shareReferralButton" class="button button-secondary" type="button">Share</button>
+          <a class="button button-secondary" href="events.html">Back to Events</a>
+        </div>
+
+        <div class="profile-grid">
+          <div class="info-block">
+            <span class="info-label">Total referrals</span>
+            <strong id="dashboardReferralCount">Loading...</strong>
+          </div>
+          <div class="info-block">
+            <span class="info-label">Referral earnings</span>
+            <strong><span id="dashboardReferralEarnings">Loading...</span> coins</strong>
+          </div>
+        </div>
+
+        <p id="referralActionMessage" class="form-message" aria-live="polite"></p>
+      </section>
+
+      <section class="surface profile-editor glow-border fade-up delay-2">
+        <div class="section-heading">
+          <div>
+            <p class="stat-label">Referred users list</p>
+            <h2>Your referral history</h2>
+          </div>
+        </div>
+        <div id="referralList" class="profile-grid">
+          <div class="info-block">
+            <strong>Loading referrals...</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="surface profile-editor glow-border fade-up delay-2">
+        <div class="section-heading">
+          <div>
+            <p class="stat-label">Leaderboard</p>
+            <h2>Top 10 referrers</h2>
+          </div>
+        </div>
+        <div id="leaderboardList" class="profile-grid">
+          <div class="info-block">
+            <strong>Loading leaderboard...</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
