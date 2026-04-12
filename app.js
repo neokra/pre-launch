@@ -28,7 +28,6 @@ const firebaseConfig = {
 
 const DAILY_REWARD_COINS = 10;
 const DAILY_REWARD_MS = 24 * 60 * 60 * 1000;
-const REFERRER_STORAGE_KEY = "referrerId";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -40,7 +39,6 @@ let unsubscribeUserDoc = null;
 let rewardCountdownId = null;
 
 document.addEventListener("DOMContentLoaded", () => {
-  detectReferralLink();
   startCountdown();
   setupAuthTabs();
   setupAuthForm();
@@ -48,7 +46,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setupLogout();
   setupEarnCoinsButtons();
   setupRewardClaim();
-  setupReferralCopy();
   setInitialLoadingState();
   watchAuthState();
 });
@@ -140,7 +137,7 @@ function setupAuthForm() {
     try {
       if (mode === "register") {
         const credential = await createUserWithEmailAndPassword(auth, email, password);
-        await createUserProfile(credential.user, true);
+        await createUserProfile(credential.user);
         setMessage("authMessage", "Account created successfully. Redirecting...", "success");
       } else {
         await signInWithEmailAndPassword(auth, email, password);
@@ -265,27 +262,6 @@ function setupRewardClaim() {
   });
 }
 
-function setupReferralCopy() {
-  const copyButton = document.getElementById("copyReferralButton");
-  if (!copyButton) {
-    return;
-  }
-
-  copyButton.addEventListener("click", async () => {
-    const referralLink = document.getElementById("referralLink");
-    if (!referralLink || !referralLink.textContent) {
-      return;
-    }
-
-    try {
-      await navigator.clipboard.writeText(referralLink.textContent);
-      setMessage("referralMessage", "Referral link copied.", "success");
-    } catch (error) {
-      setMessage("referralMessage", "Unable to copy link right now.", "error");
-    }
-  });
-}
-
 function setInitialLoadingState() {
   updateText("coinBalance", "Loading...");
   updateText("accountHint", "Loading account status...");
@@ -323,38 +299,25 @@ function watchAuthState() {
       const message = normalizeFirebaseError(error);
       setMessage("profileMessage", message, "error");
       setMessage("rewardMessage", message, "error");
-      setMessage("referralMessage", message, "error");
       updateText("accountHint", "Profile data is temporarily unavailable.");
     }
   });
 }
 
-// Stores a referral id from ?ref=USER_ID so it can be attached during signup.
-function detectReferralLink() {
-  const params = new URLSearchParams(window.location.search);
-  const referrerId = params.get("ref");
-
-  if (referrerId) {
-    localStorage.setItem(REFERRER_STORAGE_KEY, referrerId);
-  }
-}
-
-async function createUserProfile(user, applyReferral = false) {
+async function createUserProfile(user) {
   const userRef = doc(db, "users", user.uid);
-  const referrerId = applyReferral ? localStorage.getItem(REFERRER_STORAGE_KEY) : "";
-  const userData = {
-    email: user.email || "",
-    coins: 0,
-    username: "",
-    createdAt: serverTimestamp()
-  };
-
-  if (applyReferral && referrerId) {
-    userData.referredBy = referrerId;
-  }
 
   // Ensure every signed-up user has a Firestore document with stable defaults.
-  await setDoc(userRef, userData, { merge: true });
+  await setDoc(
+    userRef,
+    {
+      email: user.email || "",
+      coins: 0,
+      username: "",
+      createdAt: serverTimestamp()
+    },
+    { merge: true }
+  );
 }
 
 async function ensureUserDocument(user) {
@@ -363,33 +326,6 @@ async function ensureUserDocument(user) {
 
   if (!snapshot.exists()) {
     await createUserProfile(user);
-    return getDoc(userRef);
-  }
-
-  const data = snapshot.data() || {};
-  const needsBackfill =
-    typeof data.email === "undefined" ||
-    typeof data.coins === "undefined" ||
-    typeof data.username === "undefined" ||
-    typeof data.referralCode === "undefined" ||
-    typeof data.referredBy === "undefined" ||
-    typeof data.referralCount === "undefined" ||
-    typeof data.referralEarnings === "undefined";
-
-  if (needsBackfill) {
-    await setDoc(
-      userRef,
-      {
-        email: typeof data.email === "string" ? data.email : user.email || "",
-        coins: asNumber(data.coins),
-        username: typeof data.username === "string" ? data.username : "",
-        referralCode: typeof data.referralCode === "string" ? data.referralCode : user.uid,
-        referredBy: typeof data.referredBy === "string" ? data.referredBy : "",
-        referralCount: asNumber(data.referralCount),
-        referralEarnings: asNumber(data.referralEarnings)
-      },
-      { merge: true }
-    );
     return getDoc(userRef);
   }
 
@@ -414,7 +350,6 @@ function subscribeToUserDocument(user) {
       const message = normalizeFirebaseError(error);
       setMessage("profileMessage", message, "error");
       setMessage("rewardMessage", message, "error");
-      setMessage("referralMessage", message, "error");
     }
   );
 }
@@ -439,9 +374,7 @@ function hydrateGuestUI() {
   updateText("profileCoins", "0");
   updateText("eventCoins", "0");
   updateText("rewardStatus", "Login required to claim your daily reward.");
-  updateText("referralLink", "Login to generate your referral link.");
   setMessage("rewardMessage", "");
-  setMessage("referralMessage", "");
 
   const usernameField = document.getElementById("username");
   if (usernameField) {
@@ -460,9 +393,6 @@ function hydrateUserUI(user, data = {}) {
   updateText("profileEmail", user.email || "No email");
   updateText("profileCoins", String(coins));
   updateText("eventCoins", String(coins));
-
-  const referralLink = `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, "index.html")}?ref=${user.uid}`;
-  updateText("referralLink", referralLink);
 
   const usernameField = document.getElementById("username");
   if (usernameField) {
