@@ -79,19 +79,3 @@ function setupReferral() {
   });
 }
 
-// ----------------------
-// REFERRAL SYSTEM
-// ----------------------
-function setupReferral() {
-  const input = document.getElementById("referralLinkInput");
-  const copyBtn = document.getElementById("copyReferralButton");
-
-  const link = `${window.location.origin}/pre-launch/index.html?ref=${currentUser.uid}`;
-
-  input.value = link;
-
-  copyBtn.addEventListener("click", () => {
-    navigator.clipboard.writeText(link);
-    document.getElementById("referralMessage").textContent = "Copied!";
-  });
-}
