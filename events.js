@@ -61,25 +61,21 @@ function updateUI() {
 // ----------------------
 // DAILY REWARD
 // ----------------------
-function setupReward() {
-  const btn = document.getElementById("claimRewardButton");
+function setupReferral() {
+  const input = document.getElementById("referralLinkInput");
+  const copyBtn = document.getElementById("copyReferralButton");
+  const status = document.getElementById("referralStatus");
 
-  btn.addEventListener("click", async () => {
-    const last = userData?.lastClaim?.toMillis?.() || 0;
-    const now = Date.now();
+  if (!input || !copyBtn) return;
 
-    if (now - last < COOLDOWN) {
-      document.getElementById("rewardMessage").textContent = "Come back later.";
-      return;
-    }
+  const link = `${window.location.origin}/pre-launch/index.html?ref=${currentUser.uid}`;
 
-    await updateDoc(doc(db, "users", currentUser.uid), {
-      coins: increment(DAILY_REWARD),
-      lastClaim: serverTimestamp()
-    });
+  input.value = link;
+  status.textContent = "Ready to share";
 
-    document.getElementById("rewardMessage").textContent = "+5 coins!";
-    location.reload();
+  copyBtn.addEventListener("click", () => {
+    navigator.clipboard.writeText(link);
+    document.getElementById("referralMessage").textContent = "Link copied!";
   });
 }
 

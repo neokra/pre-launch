@@ -60,34 +60,37 @@
         <a class="button button-secondary button-block" href="index.html">Return Home</a>
       </section>
 
-       <!-- DAILY REWARD -->
-      <section class="surface profile-editor">
-        <h2>Daily Reward</h2>
 
-        <p>Coins: <strong id="eventCoins">Loading...</strong></p>
-        <p id="rewardStatus">Checking...</p>
+      // Referral section
+      <section class="surface profile-editor glow-border fade-up delay-2">
+  <div class="section-heading">
+    <div>
+      <p class="stat-label">Referral terminal</p>
+      <h2>Refer & Earn</h2>
+    </div>
+  </div>
 
-        <button id="claimRewardButton" class="button button-primary">
-          Claim Reward
-        </button>
+  <div class="profile-grid">
+    <div class="info-block">
+      <span class="info-label">Your referral link</span>
+      <strong>
+        <input id="referralLinkInput" type="text" readonly value="Loading..." style="width:100%; background:transparent; border:none; color:inherit;">
+      </strong>
+    </div>
+    <div class="info-block">
+      <span class="info-label">Status</span>
+      <strong id="referralStatus">Ready to share</strong>
+    </div>
+  </div>
 
-        <p id="rewardMessage"></p>
-      </section>
+  <button id="copyReferralButton" class="button button-primary button-block" type="button">
+    Copy Referral Link
+  </button>
 
-      <!-- REFERRAL SYSTEM -->
-      <section class="surface profile-editor">
-        <h2>Refer & Earn</h2>
+  <p id="referralMessage" class="form-message" aria-live="polite"></p>
+</section>
 
-        <input id="referralLinkInput" type="text" readonly value="Loading..." />
 
-        <button id="copyReferralButton" class="button button-primary">
-          Copy Link
-        </button>
-
-        <p id="referralMessage"></p>
-      </section>
-
-      
     </main>
   </div>
 
