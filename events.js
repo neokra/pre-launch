@@ -1,19 +1,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {
-  getAuth,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-import {
-  getFirestore,
-  doc,
-  getDoc,
-  updateDoc,
-  increment,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-// 🔥 YOUR FIREBASE CONFIG
 const firebaseConfig = {
   apiKey: "AIzaSyAehTCnY9gxSoO8yPUocOg81xiY6hKFkWY",
   authDomain: "game-2633c.firebaseapp.com",
@@ -27,13 +15,9 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const DAILY_REWARD = 5;
-const COOLDOWN = 24 * 60 * 60 * 1000;
-
 let currentUser = null;
 let userData = null;
 
-// 🚀 START
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
     window.location.href = "auth.html";
@@ -47,26 +31,22 @@ onAuthStateChanged(auth, async (user) => {
 
   updateUI();
   setupReferral();
-  setupReward();
 });
 
 // ----------------------
-// UI UPDATE
+// UI
 // ----------------------
 function updateUI() {
-  const coins = userData?.coins || 0;
-  document.getElementById("eventCoins").textContent = coins;
+  document.getElementById("eventCoins").textContent = userData?.coins || 0;
 }
 
 // ----------------------
-// DAILY REWARD
+// REFERRAL UI
 // ----------------------
 function setupReferral() {
   const input = document.getElementById("referralLinkInput");
   const copyBtn = document.getElementById("copyReferralButton");
   const status = document.getElementById("referralStatus");
-
-  if (!input || !copyBtn) return;
 
   const link = `${window.location.origin}/pre-launch/index.html?ref=${currentUser.uid}`;
 
@@ -78,4 +58,3 @@ function setupReferral() {
     document.getElementById("referralMessage").textContent = "Link copied!";
   });
 }
-

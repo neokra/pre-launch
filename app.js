@@ -42,6 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
   startCountdown();
   setupAuthTabs();
   setupAuthForm();
+  detectReferral();
   setupProfileForm();
   setupLogout();
   setupEarnCoinsButtons();
@@ -138,6 +139,37 @@ function setupAuthForm() {
       if (mode === "register") {
         const credential = await createUserWithEmailAndPassword(auth, email, password);
         await createUserProfile(credential.user);
+
+const referrerId = localStorage.getItem("referrerId");
+
+if (referrerId && referrerId !== credential.user.uid) {
+  try {
+    const newUserRef = doc(db, "users", credential.user.uid);
+    const referrerRef = doc(db, "users", referrerId);
+
+    const referrerSnap = await getDoc(referrerRef);
+
+    // Only proceed if referrer exists
+    if (referrerSnap.exists()) {
+      // ✅ Give new user reward
+      await updateDoc(newUserRef, {
+        referredBy: referrerId,
+        coins: increment(100)
+      });
+
+      // ✅ Increment referrer count
+      await updateDoc(referrerRef, {
+        referralCount: increment(1)
+      });
+
+      console.log("Referral reward applied");
+    }
+
+    localStorage.removeItem("referrerId");
+  } catch (error) {
+    console.error("Referral error:", error);
+  }
+}
         setMessage("authMessage", "Account created successfully. Redirecting...", "success");
       } else {
         await signInWithEmailAndPassword(auth, email, password);
@@ -183,6 +215,20 @@ function setupProfileForm() {
       toggleLoading("profileSpinner", false);
     }
   });
+}
+
+// Detect referral from URL
+function detectReferral() {
+  const params = new URLSearchParams(window.location.search);
+  const ref = params.get("ref");
+
+  if (ref) {
+    localStorage.setItem("referrerId", ref);
+    console.log("Referral detected:", ref);
+
+    // Redirect to auth page
+    window.location.href = "auth.html";
+  }
 }
 
 function setupLogout() {
@@ -314,6 +360,8 @@ async function createUserProfile(user) {
       email: user.email || "",
       coins: 0,
       username: "",
+      referralCount: 0,
+    referredBy: "",
       createdAt: serverTimestamp()
     },
     { merge: true }
